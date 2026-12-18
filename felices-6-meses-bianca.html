@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 6 Meses, Mi Amor ❤️</title>
+    <style>
+        .sticker-clean {
+            mix-blend-mode: normal !important;
+            filter: none !important;
+        }
+
+        .carta-expandida {
+            max-width: 560px;
+            width: min(92vw, 560px);
+        }
+
+        .carta-expandida .carta-cuerpo-scroll {
+            max-height: 54vh;
+            overflow-y: auto;
+            padding-right: 6px;
+            margin-bottom: 16px;
+        }
+
+        .carta-expandida .letter-copy {
+            margin-bottom: 12px;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;600&display=swap');
+
+        :root {
+            --wine: #6B0E12;
+            --wine-dark: #3B0609;
+            --cream: #FBF3E4;
+            --lace: #FFFDF8;
+            --gold: #C9A15D;
+            --ink: #3A0D12;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #2B2D30;
+            color: var(--ink);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            padding: 54px 14px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(36, 10, 12, 0.96);
+            color: var(--cream);
+            padding: 8px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 200;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(251, 243, 228, 0.2);
+        }
+
+        .progress-text {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        .browser-window {
+            width: 100%;
+            max-width: 1040px;
+            background: var(--wine);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+            border: 2px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .browser-bar {
+            background: #ECECEC;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid #D4D4D4;
+        }
+
+        .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+        .dot.r { background: #FF5F56; }
+        .dot.y { background: #FFBD2E; }
+        .dot.g { background: #27C93F; }
+
+        .page {
+            display: none;
+            min-height: 600px;
+            padding: 30px 24px 36px;
+            position: relative;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page.active {
+            display: flex;
+            animation: fadeSlide 0.45s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bg-wine {
+            background-color: var(--wine);
+            color: var(--cream);
+        }
+
+        .bg-hearts {
+            background-color: var(--wine);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
+            color: var(--cream);
+        }
+
+        .btn-canva {
+            display: inline-block;
+            background: rgba(107, 14, 18, 0.92);
+            color: #FFF;
+            border: 1.5px solid rgba(255, 255, 255, 0.85);
+            padding: 8px 22px;
+            border-radius: 4px;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            cursor: pointer;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-canva:hover {
+            background: #47070A;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: var(--cream);
+            color: var(--wine);
+            border: 1.5px solid var(--wine);
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+
+        .nav-row {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 18px;
+            flex-wrap: wrap;
+            z-index: 10;
+        }
+
+        .sticker-img {
+            width: 125px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 14px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+            background: #FFF;
+            padding: 4px;
+        }
+
+        .sticker-img.blend {
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+            mix-blend-mode: multiply;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.22));
+        }
+
+        .flower-badge {
+            width: 112px;
+            height: 112px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--cream);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .plate-img {
+            width: 195px;
+            height: auto;
+            border-radius: 8px;
+            border: 3px solid var(--cream);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+            display: block;
+            margin: 0 auto;
+        }
+
+        .bow-img {
+            width: 96px;
+            height: auto;
+            display: block;
+            mix-blend-mode: multiply;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+        }
+
+        .top-bow-img {
+            position: absolute;
+            top: -34px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 112px;
+            height: auto;
+            mix-blend-mode: multiply;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
+        }
+
+        .envelope {
+            width: min(380px, 88vw);
+            height: 235px;
+            background: #F4E8D1;
+            border-radius: 6px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #E8D7B9;
+            clip-path: polygon(0 0, 50% 58%, 100% 0);
+        }
+
+        .wax {
+            position: relative;
+            z-index: 2;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--lace);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 24px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .wax img {
+            width: 58px;
+            height: auto;
+            mix-blend-mode: multiply;
+        }
+
+        .layout-tribute {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr 1fr;
+            gap: 18px;
+            width: 100%;
+            align-items: center;
+        }
+
+        @media (max-width: 860px) {
+            .layout-tribute { grid-template-columns: 1fr; }
+        }
+
+        .heart-pearl {
+            width: 210px;
+            height: 195px;
+            margin: 0 auto 14px;
+            background: var(--lace);
+            padding: 8px;
+            border-radius: 50% 50% 45% 45% / 45% 45% 55% 55%;
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35), 0 12px 24px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .heart-pearl img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 46%;
+        }
+
+        .lace-letter {
+            background: var(--lace);
+            color: var(--ink);
+            border-radius: 18px;
+            padding: 36px 24px 22px;
+            position: relative;
+            border: 6px dashed #EBD8C3;
+            outline: 4px solid var(--lace);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .script-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.9rem;
+            color: var(--wine);
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .letter-copy {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.96rem;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .sticker-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .layout-calendar {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            min-height: 540px;
+            margin: -30px -24px -36px;
+            width: calc(100% + 48px);
+        }
+
+        @media (max-width: 820px) {
+            .layout-calendar {
+                grid-template-columns: 1fr;
+                margin: 0;
+                width: 100%;
+            }
+        }
+
+        .cal-side {
+            background: var(--wine);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px);
+            background-size: 48px 48px;
+            padding: 34px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scallop-cal {
+            background: var(--lace);
+            color: var(--wine);
+            border-radius: 34px;
+            border: 5px dotted #E8D5C0;
+            padding: 22px 18px;
+            width: 100%;
+            max-width: 340px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+            text-align: center;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+
+        .cal-grid .h { font-weight: 700; }
+        .cal-grid .special-day {
+            background: var(--wine);
+            color: #FFF;
+            border-radius: 50%;
+            font-weight: 700;
+            box-shadow: 0 0 0 2px #F3B8C0;
+        }
+
+        .gingham-side {
+            background-color: #FAF4EB;
+            background-image:
+                linear-gradient(90deg, rgba(107, 14, 18, 0.34) 50%, transparent 50%),
+                linear-gradient(rgba(107, 14, 18, 0.34) 50%, transparent 50%);
+            background-size: 32px 32px;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .polaroid {
+            background: #FFF;
+            padding: 10px 10px 26px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+            border-radius: 2px;
+            text-align: center;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .polaroid .cap {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.45rem;
+            color: var(--wine);
+            margin-top: 6px;
+        }
+
+        .layout-three {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            width: 100%;
+            align-items: stretch;
+        }
+
+        @media (max-width: 820px) {
+            .layout-three { grid-template-columns: 1fr; }
+        }
+
+        .col-box {
+            background: rgba(251, 243, 228, 0.08);
+            border: 1px solid rgba(251, 243, 228, 0.25);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .col-box.gingham-inner {
+            background-color: #FAF4EB;
+            background-image:
+                linear-gradient(90deg, rgba(107, 14, 18, 0.34) 50%, transparent 50%),
+                linear-gradient(rgba(107, 14, 18, 0.34) 50%, transparent 50%);
+            background-size: 26px 26px;
+        }
+
+        .layout-film {
+            display: grid;
+            grid-template-columns: 1.7fr 0.85fr;
+            gap: 18px;
+            align-items: center;
+            margin: -30px -24px -36px;
+            width: calc(100% + 48px);
+            padding: 24px;
+            background-color: #FAF4EB;
+            background-image:
+                linear-gradient(90deg, rgba(107, 14, 18, 0.34) 50%, transparent 50%),
+                linear-gradient(rgba(107, 14, 18, 0.34) 50%, transparent 50%);
+            background-size: 34px 34px;
+        }
+
+        @media (max-width: 820px) {
+            .layout-film {
+                grid-template-columns: 1fr;
+                margin: 0;
+                width: 100%;
+            }
+        }
+
+        .collage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            align-items: center;
+        }
+
+        .pin-frame {
+            background: var(--lace);
+            padding: 8px;
+            border: 3px dashed #D8C3AE;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+        }
+
+        .pin-frame img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .film-strip {
+            background: #141414;
+            padding: 14px 10px;
+            border-radius: 6px;
+            border-left: 6px dashed var(--cream);
+            border-right: 6px dashed var(--cream);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .film-strip img {
+            width: 100%;
+            height: 112px;
+            object-fit: cover;
+            border: 2px solid #FFF;
+        }
+
+        .bow-box {
+            width: 100%;
+            max-width: 780px;
+            background-color: #FAF4EB;
+            background-image:
+                linear-gradient(90deg, rgba(107, 14, 18, 0.34) 50%, transparent 50%),
+                linear-gradient(rgba(107, 14, 18, 0.34) 50%, transparent 50%);
+            background-size: 30px 30px;
+            padding: 24px;
+            border-radius: 12px;
+            border: 5px solid var(--cream);
+            position: relative;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+        }
+
+        .bow-tl { position: absolute; top: -28px; left: -24px; }
+        .bow-br { position: absolute; bottom: -28px; right: -24px; }
+
+        .media-card {
+            background: var(--lace);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        audio, video {
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>Para Bianca ❤️</span>
+        <span class="progress-text" id="pageIndicator">1 / 10</span>
+    </div>
+
+    <div class="browser-window">
+        <div class="browser-bar">
+            <span class="dot r"></span>
+            <span class="dot y"></span>
+            <span class="dot g"></span>
+        </div>
+
+        <!-- PÁGINA 1: Portada -->
+        <section id="page1" class="page bg-wine active">
+            <div class="envelope" onclick="goToPage(2)">
+                <div class="wax">
+                    <img src="120881.jpg" alt="Lazo">
+                </div>
+            </div>
+            <div class="nav-row">
+                <button class="btn-canva" onclick="goToPage(2)">Clic para pasar a la siguiente</button>
+            </div>
+        </section>
+
+        <!-- PÁGINA 2: Dedicatoria -->
+        <section id="page2" class="page bg-wine">
+            <div class="layout-tribute">
+                <div class="sticker-stack">
+                    <div class="heart-pearl">
+                        <img src="92679.jpg" alt="92679.jpg">
+                    </div>
+                    <img src="120891.jpg" alt="Pastel" class="sticker-img sticker-clean" style="width: 155px;">
+                </div>
+
+                <div class="lace-letter carta-expandida">
+                    <img src="120881.jpg" alt="Lazo" class="top-bow-img">
+                    <h1 class="script-title">Felices 6 Meses</h1>
+                    <div class="carta-cuerpo-scroll">
+                        <p class="letter-copy">
+                            Hoy cumplimos 6 meses juntos, medio año del amor más bonito que me ha tocado vivir. Gracias por cada sonrisa, por cada abrazo que me reinicia el día y por hacerme tan feliz todos los días, incluso en los momentos más sencillos.
+                        </p>
+                        <p class="letter-copy">
+                            Me encanta cómo hemos ido construyendo esto paso a paso: nuestras charlas interminables, las risas, los planes juntos, los detalles chiquitos y esa calma tan linda de saber que contigo siempre tengo un lugar seguro. Eres mi reina, mi cómplice y, sin duda, la mejor decisión de mi vida.
+                        </p>
+                        <p class="letter-copy">
+                            Gracias por tu paciencia, por tu cariño incondicional y por apoyarme en todo momento. Contigo he aprendido lo bonito que es querer de verdad, crecer de la mano y compartir la vida con alguien tan maravillosa como tú.
+                        </p>
+                        <p class="letter-copy">
+                            Quiero seguir acompañándote en todo lo que viene, celebrar cada uno de tus logros, cuidarte siempre y seguir sumando meses, viajes, risas y recuerdos juntos. Eres mi persona favorita y mi lugar en el mundo. ¡Felices 6 meses, mi amor, te amo con todo mi corazón, Bianca!
+                        </p>
+                    </div>
+                    <button class="btn-canva" onclick="goToPage(3)">Clic para pasar a la siguiente</button>
+                </div>
+
+                <div class="sticker-stack">
+                    <img src="120883.jpg" alt="Osito" class="sticker-img">
+                    <img src="120878.jpg" alt="Snoopy ramo" class="sticker-img sticker-clean">
+                    <div class="polaroid" style="max-width: 190px;">
+                        <img src="41027.jpg" alt="41027.jpg" style="height: 150px;">
+                        <div class="cap">Un detalle para ti</div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-row">
+                <button class="btn-outline" onclick="goToPage(1)">Atrás</button>
+            </div>
+        </section>
+
+        <!-- PÁGINA 3: Calendario Diciembre 2026 (18 marcado) + Gingham -->
+        <section id="page3" class="page">
+            <div class="layout-calendar">
+                <div class="cal-side">
+                    <div class="scallop-cal">
+                        <h2 style="font-family: 'Great Vibes', cursive; font-size: 2rem;">Diciembre 2026</h2>
+                        <div class="cal-grid">
+                            <div class="h">Do</div><div class="h">Lu</div><div class="h">Ma</div>
+                            <div class="h">Mi</div><div class="h">Ju</div><div class="h">Vi</div><div class="h">Sá</div>
+                            <div></div><div></div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
+                            <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
+                            <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div class="special-day">18</div><div>19</div>
+                            <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div>26</div>
+                            <div>27</div><div>28</div><div>29</div><div>30</div><div>31</div><div></div><div></div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <img src="120884.jpg" alt="Ositos abrazo" class="sticker-img blend" style="width: 92px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gingham-side">
+                    <div class="polaroid" style="max-width: 280px; width: 100%;">
+                        <img src="86082.jpg" alt="86082.jpg">
+                        <div class="cap">Tú y yo, siempre</div>
+                    </div>
+                    <img src="120888.jpg" alt="Placa I love you" class="plate-img" style="margin-top: 12px;">
+                    <div class="nav-row">
+                        <button class="btn-outline" onclick="goToPage(2)">Atrás</button>
+                        <button class="btn-canva" onclick="goToPage(4)">Clic para pasar a la siguiente</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 4: Tira de película + Collage -->
+        <section id="page4" class="page">
+            <div class="layout-film">
+                <div>
+                    <div class="collage-grid">
+                        <div class="polaroid">
+                            <img src="92679.jpg" alt="92679.jpg">
+                            <div class="cap">Recuerdos</div>
+                        </div>
+                        <img src="120879.jpg" alt="Snoopy tulipanes" class="sticker-img blend">
+                        <div class="pin-frame">
+                            <img src="41027.jpg" alt="41027.jpg">
+                        </div>
+                        <div class="polaroid">
+                            <img src="86082.jpg" alt="86082.jpg">
+                            <div class="cap">Nuestro 18</div>
+                        </div>
+                        <img src="120890.jpg" alt="Lirios" class="sticker-img blend">
+                        <div class="polaroid">
+                            <img src="64577.jpg" alt="64577.jpg">
+                            <div class="cap">Juntos</div>
+                        </div>
+                    </div>
+                    <div class="nav-row">
+                        <button class="btn-outline" onclick="goToPage(3)">Atrás</button>
+                        <button class="btn-canva" onclick="goToPage(5)">Clic para pasar a la siguiente</button>
+                    </div>
+                </div>
+
+                <div class="film-strip">
+                    <img src="113360.jpg" alt="113360.jpg">
+                    <img src="113362.jpg" alt="113362.jpg">
+                    <img src="113352.jpg" alt="113352.jpg">
+                    <img src="68816.jpg" alt="68816.jpg">
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA 5: Collage 3 columnas -->
+        <section id="page5" class="page bg-wine">
+            <div class="layout-three">
+                <div class="col-box">
+                    <div class="polaroid" style="width: 100%;">
+                        <img src="68848.jpg" alt="68848.jpg">
+                        <div class="cap">Llenos de besos</div>
+                    </div>
+                    <img src="120882.jpg" alt="Naipes" class="sticker-img blend">
+                </div>
+                <div class="col-box">
+                    <div class="polaroid" style="width: 100%;">
+                        <img src="64577.jpg" alt="64577.jpg">
+                        <div class="cap">Siempre riendo</div>
+                    </div>
+                    <button class="btn-canva" onclick="goToPage(6)">Clic para pasar a la siguiente</button>
+                </div>
+                <div class="col-box gingham-inner">
+                    <img src="120887.jpg" alt="Cámara" class="sticker-img blend">
+                    <div class="polaroid" style="width: 100%;">
+                        <img src="3859.jpg" alt="3859.jpg">
+                        <div class="cap">Con nuestro michi</div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-row">
+                <button class="btn-outline" onclick="goToPage(4)">Atrás</button>
+            </div>
+        </section>
+
+        <!-- PÁGINA 6 -->
+        <section id="page6" class="page bg-hearts">
+            <div class="layout-three">
+                <div class="polaroid"><img src="23979.jpg" alt="23979.jpg"><div class="cap">Hermosa</div></div>
+                <div class="polaroid"><img src="23851.jpg" alt="23851.jpg"><div class="cap">Mi niña</div></div>
+                <div class="polaroid"><img src="24388.jpg" alt="24388.jpg"><div class="cap">Desde pequeñita</div></div>
+            </div>
+            <div class="nav-row">
+                <button class="btn-outline" onclick="goToPage(5)">Atrás</button>
+                <button class="btn-canva" onclick="goToPage(7)">Clic para pasar a la siguiente</button>
+            </div>
+        </section>
+
+        <!-- PÁGINA 7 -->
+        <section id="page7" class="page bg-wine">
+            <div class="layout-three">
+                <div class="polaroid"><img src="12310.jpg" alt="12310.jpg"><div class="cap">Un besito</div></div>
+                <div class="polaroid"><img src="6732.jpg" alt="6732.jpg"><div class="cap">Momentos únicos</div></div>
+                <div class="polaroid"><img src="6682.jpg" alt="6682.jpg"><div class="cap">Tan tú</div></div>
+            </div>
+            <img src="120889.jpg" alt="Flor" class="flower-badge" style="margin-top: 12px;">
+            <div class="nav-row">
+                <button class="btn-outline" onclick="goToPage(6)">Atrás</button>
+                <button class="btn-canva" onclick="goToPage(8)">Clic para pasar a la siguiente</button>
+            </div>
+        </section>
+
+        <!-- PÁGINA 8 -->
+        <section id="page8" class="page bg-hearts">
+            <div class="layout-three">
+                <div class="polaroid"><img src="5027.jpg" alt="5027.jpg"><div class="cap">Mi persona favorita</div></div>
+                <div class="polaroid"><img src="2895.jpg" alt="2895.jpg"><div class="cap">Brillando siempre</div></div>
+                <div class="polaroid">
+                    <img src="20930.jpg" alt="20930.jpg">
+                    <div class="cap">Con Snoopy</div>
+                </div>
+            </div>
+            <img src="120880.jpg" alt="Snoopy flores" class="sticker-img blend" style="margin-top: 12px;">
+            <div class="nav-row">
+                <button class="btn-outline" onclick="goToPage(7)">Atrás</button>
+                <button class="btn-canva" onclick="goToPage(9)">Nuestra Canción</button>
+            </div>
+        </section>
+
+        <!-- PÁGINA 9: Canción -->
+        <section id="page9" class="page bg-hearts">
+            <div class="bow-box">
+                <img src="120881.jpg" alt="Lazo" class="bow-img bow-tl">
+                <img src="120881.jpg" alt="Lazo" class="bow-img bow-br">
+                <div class="media-card">
+                    <h1 class="script-title">Nuestra Canción</h1>
+                    <p style="font-family: 'Playfair Display', serif; margin-bottom: 8px;">Bruno Mars — Risk It All</p>
+                    <audio id="bgMusic" controls loop>
+                        <source src="risk-it-all.mp3" type="audio/mpeg">
+                        Tu navegador no soporta audio HTML5.
+                    </audio>
+                    <div class="nav-row">
+                        <a href="https://youtu.be/lY5V4hSLWY8" target="_blank" class="btn-canva">Abrir en YouTube ▶</a>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-row">
+                <button class="btn-outline" onclick="goToPage(8)">Atrás</button>
+                <button class="btn-canva" onclick="goToPage(10)">Ver Video Final</button>
+            </div>
+        </section>
+
+        <!-- PÁGINA 10: Video final -->
+        <section id="page10" class="page bg-hearts">
+            <div class="bow-box">
+                <img src="120881.jpg" alt="Lazo" class="bow-img bow-tl">
+                <img src="120881.jpg" alt="Lazo" class="bow-img bow-br">
+                <div class="media-card">
+                    <h1 class="script-title">Para Terminar...</h1>
+                    <video id="finalVideo" controls>
+                        <source src="video-final.mp4" type="video/mp4">
+                        Tu navegador no soporta video HTML5.
+                    </video>
+                </div>
+            </div>
+            <div class="nav-row">
+                <button class="btn-outline" onclick="goToPage(9)">Atrás</button>
+                <button class="btn-canva" onclick="goToPage(1)">Volver al Inicio</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+        let musicStarted = false;
+
+        function startMusic() {
+            if (!musicStarted && bgMusic) {
+                bgMusic.play().then(() => {
+                    musicStarted = true;
+                }).catch(() => {});
+            }
+        }
+
+        window.addEventListener('load', startMusic);
+        document.addEventListener('click', startMusic, { once: true });
+
+        function goToPage(num) {
+            startMusic();
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            const target = document.getElementById('page' + num);
+            if (target) {
+                target.classList.add('active');
+                document.getElementById('pageIndicator').textContent = num + ' / 10';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        const finalVideo = document.getElementById('finalVideo');
+        let pausedMusicForVideo = false;
+
+        if (finalVideo && bgMusic) {
+            finalVideo.addEventListener('play', () => {
+                if (!bgMusic.paused) {
+                    bgMusic.pause();
+                    pausedMusicForVideo = true;
+                }
+            });
+
+            function resumeMusicAfterVideo() {
+                if (pausedMusicForVideo && bgMusic.paused) {
+                    bgMusic.play().then(() => {
+                        pausedMusicForVideo = false;
+                    }).catch(() => {});
+                }
+            }
+
+            finalVideo.addEventListener('pause', () => {
+                if (!finalVideo.ended) {
+                    resumeMusicAfterVideo();
+                }
+            });
+
+            finalVideo.addEventListener('ended', resumeMusicAfterVideo);
+        }
+    </script>
+</body>
+</html>
